@@ -1,0 +1,6 @@
+server:
+  port: 8080
+
+jwt:
+  secret: changeit-please-use-long-secret-32-chars-minimum
+  expiration-ms: 3600000   # 1 hour in milliseconds
