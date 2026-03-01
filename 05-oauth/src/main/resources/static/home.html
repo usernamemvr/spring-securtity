@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>OAuth Demo</title>
+</head>
+<body>
+
+<h2>OAuth + JWT Demo</h2>
+
+<button onclick="login()">Login with Google</button>
+<button onclick="callApi()">Call Protected API</button>
+<button onclick="logout()">Logout</button>
+
+<p id="result"></p>
+
+<script>
+    function login() {
+        window.location.href = "/oauth2/authorization/google";
+    }
+
+    function callApi() {
+        console.log("Calling API...");
+
+        fetch("/api/hello", {
+            method: "GET",
+            credentials: "include"
+        })
+            .then(response => {
+                console.log("Response:", response.status);
+                if (!response.ok) {
+                    throw new Error("Unauthorized");
+                }
+                return response.text();
+            })
+            .then(data => {
+                document.getElementById("result").innerText = data;
+            })
+            .catch(err => {
+                document.getElementById("result").innerText = err;
+            });
+    }
+
+    function logout() {
+        fetch("/logout", {
+            method: "POST",
+            credentials: "include"
+        }).then(() => {
+            document.getElementById("result").innerText = "Logged out";
+            window.location.reload();
+        });
+    }
+</script>
+
+</body>
+</html>
